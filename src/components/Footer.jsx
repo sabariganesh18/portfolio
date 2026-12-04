@@ -6,6 +6,7 @@ function FooterCompanion() {
   const headGroupRef = useRef(null);
   const pupilsRef = useRef(null);
   const bodyGlideRef = useRef(null);
+  const waveTimerRef = useRef(null);
   const [isWaving, setIsWaving] = useState(false);
 
   useEffect(() => {
@@ -39,7 +40,7 @@ function FooterCompanion() {
       target.hy = Math.sin(angle) * faceMag;
 
       target.tilt = Math.max(-7, Math.min(7, (dx / 260) * 7));
-      target.glide = Math.max(-16, Math.min(16, (dx / 300) * 16));
+      target.glide = Math.max(-14, Math.min(14, (dx / 300) * 14));
     };
 
     const handlePointerLeave = () => {
@@ -79,30 +80,39 @@ function FooterCompanion() {
 
     return () => {
       if (frameId) window.cancelAnimationFrame(frameId);
+      if (waveTimerRef.current) clearTimeout(waveTimerRef.current);
       window.removeEventListener('pointermove', handlePointerMove);
       document.removeEventListener('mouseleave', handlePointerLeave);
     };
   }, []);
+
+  const handleTapWave = () => {
+    setIsWaving(true);
+    if (waveTimerRef.current) clearTimeout(waveTimerRef.current);
+    waveTimerRef.current = setTimeout(() => setIsWaving(false), 1400);
+  };
 
   return (
     <div
       ref={containerRef}
       onMouseEnter={() => setIsWaving(true)}
       onMouseLeave={() => setIsWaving(false)}
-      title="Hi! Move your cursor around"
-      className="no-print relative flex h-20 w-24 shrink-0 cursor-pointer select-none items-center justify-center"
+      onClick={handleTapWave}
+      title="Hi! Tap or move cursor around"
+      className="no-print relative flex h-16 w-20 shrink-0 cursor-pointer select-none items-center justify-center sm:h-20 sm:w-24"
     >
       <div
         ref={bodyGlideRef}
         className="animate-bot-float flex items-center justify-center will-change-transform"
       >
         <svg
-          width="74"
-          height="74"
+          width="66"
+          height="66"
           viewBox="0 0 84 84"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
+          className="sm:h-[74px] sm:w-[74px]"
         >
           <ellipse
             cx="42"
@@ -245,54 +255,56 @@ export default function Footer({ profile }) {
 
   return (
     <footer className="border-t border-zinc-200/80 bg-canvas-light dark:border-zinc-800/80 dark:bg-canvas-dark">
-      <div className="mx-auto max-w-5xl px-6 py-8 sm:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-4">
+      <div className="mx-auto max-w-5xl px-4 py-7 sm:px-8 sm:py-8">
+        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-3 sm:gap-4">
             <FooterCompanion />
 
-            <div>
-              <span className="text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+            <div className="min-w-0">
+              <span className="text-[15px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-base">
                 {profile.name}
               </span>
-              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400 sm:mt-1 sm:text-sm">
                 {profile.role} · {profile.location}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:text-emerald-700 dark:border-zinc-800 dark:bg-surface-dark dark:text-zinc-300 dark:hover:text-emerald-400"
-            >
-              <Github size={16} />
-            </a>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:text-sky-700 dark:border-zinc-800 dark:bg-surface-dark dark:text-zinc-300 dark:hover:text-sky-400"
-            >
-              <Linkedin size={16} />
-            </a>
-            <a
-              href={`mailto:${profile.email}`}
-              aria-label="Email"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-800 dark:bg-surface-dark dark:text-zinc-300 dark:hover:text-amber-400"
-            >
-              <Mail size={16} />
-            </a>
+          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
+            <div className="flex items-center gap-2">
+              <a
+                href={profile.links.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:text-emerald-700 dark:border-zinc-800 dark:bg-surface-dark dark:text-zinc-300 dark:hover:text-emerald-400 sm:h-9 sm:w-9"
+              >
+                <Github size={16} />
+              </a>
+              <a
+                href={profile.links.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:text-sky-700 dark:border-zinc-800 dark:bg-surface-dark dark:text-zinc-300 dark:hover:text-sky-400 sm:h-9 sm:w-9"
+              >
+                <Linkedin size={16} />
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                aria-label="Email"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-800 dark:bg-surface-dark dark:text-zinc-300 dark:hover:text-amber-400 sm:h-9 sm:w-9"
+              >
+                <Mail size={16} />
+              </a>
+            </div>
 
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Back to top"
               title="Back to top"
-              className="group relative ml-1 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-zinc-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:text-emerald-700 active:scale-95 dark:bg-surface-dark dark:text-zinc-200 dark:hover:text-emerald-400"
+              className="group relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-zinc-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:text-emerald-700 active:scale-95 dark:bg-surface-dark dark:text-zinc-200 dark:hover:text-emerald-400"
             >
               <svg className="absolute inset-0 h-10 w-10 -rotate-90" viewBox="0 0 40 40">
                 <circle
@@ -325,10 +337,11 @@ export default function Footer({ profile }) {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/70 pt-5 text-xs text-zinc-500 dark:border-zinc-800/70 dark:text-zinc-400">
+        <div className="mt-5 flex flex-col items-center justify-between gap-1.5 border-t border-zinc-200/70 pt-4 text-center text-xs text-zinc-500 dark:border-zinc-800/70 dark:text-zinc-400 sm:mt-6 sm:flex-row sm:pt-5 sm:text-left">
           <span>
             © {new Date().getFullYear()} {profile.name}
           </span>
+          <span>Built with React.js, Tailwind CSS &amp; Node.js</span>
         </div>
       </div>
     </footer>

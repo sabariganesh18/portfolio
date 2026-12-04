@@ -49,7 +49,7 @@ export default function App() {
         return;
       }
 
-      const offset = 150;
+      const offset = 115;
       let current = sectionIds[0];
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -82,7 +82,7 @@ export default function App() {
   return (
     <div
       id="top"
-      className="min-h-screen bg-canvas-light text-zinc-900 dark:bg-canvas-dark dark:text-zinc-100"
+      className="min-h-screen overflow-x-hidden bg-canvas-light text-zinc-900 dark:bg-canvas-dark dark:text-zinc-100"
     >
       <Navbar
         name={resumeData.profile.name}

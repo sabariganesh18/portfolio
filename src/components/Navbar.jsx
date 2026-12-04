@@ -49,17 +49,17 @@ export default function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-canvas-light/85 backdrop-blur-md transition-colors duration-200 dark:border-zinc-800/80 dark:bg-canvas-dark/85">
-      <div className="mx-auto flex h-[74px] max-w-5xl items-center justify-between px-6 sm:px-8">
+    <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-canvas-light/90 backdrop-blur-md transition-colors duration-200 dark:border-zinc-800/80 dark:bg-canvas-dark/90">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:h-[74px] sm:px-8">
         <a
           href="#top"
-          onClick={() => onSelectSection?.('about')}
-          className="group inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
+          onClick={() => handleNavClick('about')}
+          className="group inline-flex min-w-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-base"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-xs font-bold text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-emerald-700 dark:bg-emerald-500 dark:text-zinc-950 dark:group-hover:bg-emerald-400">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-xs font-bold text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-emerald-700 dark:bg-emerald-500 dark:text-zinc-950 dark:group-hover:bg-emerald-400">
             {initials}
           </span>
-          <span className="transition-colors duration-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
+          <span className="truncate transition-colors duration-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
             {name}
           </span>
         </a>
@@ -102,7 +102,7 @@ export default function Navbar({
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={onToggleTheme}
@@ -133,9 +133,9 @@ export default function Navbar({
         <div className="overflow-hidden">
           <nav
             aria-label="Mobile navigation"
-            className="border-t border-zinc-200 bg-canvas-light px-6 py-3 dark:border-zinc-800 dark:bg-canvas-dark"
+            className="border-t border-zinc-200/80 bg-canvas-light/95 px-4 py-3 shadow-lg backdrop-blur-md dark:border-zinc-800/80 dark:bg-canvas-dark/95"
           >
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-1.5">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -143,13 +143,16 @@ export default function Navbar({
                     key={item.href}
                     href={item.href}
                     onClick={() => handleNavClick(item.id)}
-                    className={`flex items-center justify-between rounded-xl px-4 py-2.5 text-[15px] font-medium transition-colors duration-200 ${
+                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition-colors duration-200 active:scale-[0.99] ${
                       isActive
                         ? 'bg-zinc-900 text-white dark:bg-emerald-500 dark:text-zinc-950'
-                        : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800/50'
+                        : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/50'
                     }`}
                   >
                     <span>{item.label}</span>
+                    {isActive && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 dark:bg-zinc-950" />
+                    )}
                   </a>
                 );
               })}

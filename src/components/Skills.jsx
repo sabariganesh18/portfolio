@@ -50,16 +50,16 @@ export default function Skills({ categories, isHighlighted }) {
   return (
     <section
       id="skills"
-      className="border-t border-zinc-200/80 bg-band-light py-10 dark:border-zinc-800/80 dark:bg-band-dark sm:py-12"
+      className="border-t border-zinc-200/80 bg-band-light py-9 dark:border-zinc-800/80 dark:bg-band-dark sm:py-12"
     >
-      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+      <div className="mx-auto max-w-5xl px-4 sm:px-8">
         <Reveal>
-          <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="mb-6 flex flex-col justify-between gap-2 sm:mb-7 sm:flex-row sm:items-end sm:gap-3">
             <div>
               <span className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
                 Capabilities
               </span>
-              <div className="mt-2 flex items-center gap-3">
+              <div className="mt-1.5 flex items-center gap-3 sm:mt-2">
                 <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
                   Technical Skills
                 </h2>
@@ -71,13 +71,13 @@ export default function Skills({ categories, isHighlighted }) {
                 />
               </div>
             </div>
-            <p className="max-w-md text-[15px] text-zinc-600 dark:text-zinc-400">
+            <p className="max-w-md text-sm text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
               Technologies and engineering fundamentals I work with across frontend and backend.
             </p>
           </div>
         </Reveal>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {categories.map((category, index) => {
             const meta = CATEGORY_META[category.id] || CATEGORY_META.frontend;
             const Icon = meta.icon;
@@ -85,24 +85,24 @@ export default function Skills({ categories, isHighlighted }) {
             return (
               <Reveal key={category.id} delay={index * 60} className="flex">
                 <div
-                  className={`group w-full rounded-3xl border border-zinc-200/90 bg-white p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg dark:border-zinc-800 dark:bg-surface-dark ${meta.hoverBorder}`}
+                  className={`group w-full rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg dark:border-zinc-800 dark:bg-surface-dark sm:rounded-3xl sm:p-6 ${meta.hoverBorder}`}
                 >
                   <div className="flex items-center gap-3">
                     <span
-                      className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 ${meta.badge}`}
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10 sm:rounded-2xl ${meta.badge}`}
                     >
-                      <Icon size={18} />
+                      <Icon size={17} />
                     </span>
-                    <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                    <h3 className="text-[15.5px] font-semibold text-zinc-900 dark:text-zinc-100 sm:text-base">
                       {category.label}
                     </h3>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-3.5 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
                     {category.items.map((skill) => (
                       <span
                         key={skill}
-                        className={`rounded-full border border-zinc-200/80 bg-zinc-50 px-3 py-1.5 text-[13.5px] font-medium text-zinc-700 transition-all duration-200 hover:-translate-y-0.5 dark:border-zinc-700/70 dark:bg-zinc-800/70 dark:text-zinc-300 ${meta.pillHover}`}
+                        className={`rounded-full border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 text-[13px] font-medium text-zinc-700 transition-all duration-200 hover:-translate-y-0.5 dark:border-zinc-700/70 dark:bg-zinc-800/70 dark:text-zinc-300 sm:px-3 sm:py-1.5 sm:text-[13.5px] ${meta.pillHover}`}
                       >
                         {skill}
                       </span>

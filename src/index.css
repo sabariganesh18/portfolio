@@ -5,12 +5,20 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 4.25rem;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
     transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   ::selection {
