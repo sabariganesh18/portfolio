@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment and local logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# Local contact inquiry storage
+server/data/messages.json
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
